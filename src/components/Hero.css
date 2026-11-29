@@ -47,7 +47,7 @@
 }
 .hero-h1-gradient {
   letter-spacing: -0.025em;
-  background: linear-gradient(135deg, #2c67ed 0%, #38bdf8 55%, #818cf8 100%);
+   background: linear-gradient(135deg, #ffffff 0%, #38bdf8 55%, #818cf8 100%);
   -webkit-text-fill-color: transparent;
   -webkit-background-clip: text;
   background-clip: text;
@@ -116,7 +116,7 @@
 /* Latar, border, dan bayangan lama dihapus; efek visual sepenuhnya
    ditangani oleh kanvas StarBorder. */
 .hero-actions-wrapper .star-border {
-  background: transparent;
+  background: rgba(62, 52, 90, 0.3);
   border: 0;
   box-shadow: none;
   color: #fafafa;
@@ -149,7 +149,7 @@
 .hero-find-me-label {
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: #60a5fa;
+  color: #ffffff;
   font-size: 0.72rem;
   font-weight: 700;
 }
@@ -159,7 +159,7 @@
   display: flex;
 }
 .hero-social-icon-btn {
-  color: #93c5fd;
+  color: #ffffff;
   background: #ffffff08;
   border: 1px solid #ffffff14;
   border-radius: 11px;
