@@ -3,7 +3,7 @@ import useRoute from './hooks/useRoute'
 import useReveal from './hooks/useReveal'
 import { playClick } from './lib/sfx'
 import WelcomeLoader from './components/WelcomeLoader'
-import Particles from './components/Particles'
+import FluxLines from './components/FluxLines' // <-- 1. Ganti import Particles menjadi FluxLines
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -49,9 +49,9 @@ export default function App() {
 
   return (
     <div className="app-wrapper">
-      {/* BACKGROUND PARTICLES */}
+      {/* BACKGROUND FLUXLINES (Menggantikan Particles) */}
       <div 
-        className="particles-background-container" 
+        className="flux-lines-background-container" 
         style={{ 
           position: 'fixed', 
           top: 0, 
@@ -62,17 +62,14 @@ export default function App() {
           pointerEvents: 'none' // Mencegah background menghalangi klik pada konten
         }}
       >
-        <Particles
-         particleColors={['#ffffff', '#ffffff', '#ffffff']}
-          particleCount={500}
-          particleSpread={15}
-          speed={0.2}
-          particleBaseSize={150}
-          glow={1.5}
-          twinkle={0.5}
-          moveParticlesOnHover={false}
-          hoverEffect="parallax"
-          clickBurst={true}
+        <FluxLines
+          colors={['#ffffff', '#ffffff', '#ffffff']}
+          glow={2}
+          rimWidth={0.2}
+          lineWidth={1}
+          flowDirection="down"
+          mouseInteraction={false}
+          clickSwirl={false}
         />
       </div>
 
