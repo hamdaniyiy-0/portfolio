@@ -45,9 +45,9 @@ export const profile = {
   welcome: ['Welcome to', 'My Portfolio'],
   // Subjudul hero (efek mengetik) — profesi yang ditampilkan bergantian.
   roles: ['Network & Infrastructure Enthusiast', 'IT Support & Networking', 'UI Creative Coder'],
-  bio: 'Saya Saya seorang siswa TKJ yang fokus pada jaringan komputer, administrasi server, dan perakitan PC. Selalu bersemangat untuk mempelajari teknologi baru dan siap terjun ke dunia industri yang selalu penasaran.',
+  bio: 'Saya seorang siswa TKJ yang fokus pada jaringan komputer, administrasi server, dan perakitan PC. Selalu bersemangat untuk mempelajari teknologi baru dan siap terjun ke dunia industri yang selalu penasaran.',
   location: 'Indonesia',
-  email: 'hamdani.firmansyah@example.com', // ganti dengan email aslimu
+  email: 'hamdanif042@gmail .com', // ganti dengan email aslimu
   school: 'SMK Negeri 1',
   /* Foto profil di section About (About.jsx).
      - `real`  : cutout hasil `node scripts/cutout-photo.mjs` — latar merah
