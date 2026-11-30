@@ -146,11 +146,12 @@ function Timeline({ title, items }) {
 }
 
 /* ============ Folder interaktif (React Bits) ============ */
-/* Warna aksen tiap folder. */
+/* Semua folder memakai biru yang sama dengan folder Projects
+   agar warna rata dan konsisten. */
 const FOLDER_COLORS = {
   Projects: '#2c67ed',
-  Certificates: '#7aa7ff',
-  Awards: '#00f0ff',
+  Certificates: '#2c67ed',
+  Awards: '#2c67ed',
 }
 
 /* Ukuran `Folder` (basis 224px) mengikuti lebar kolom grid agar

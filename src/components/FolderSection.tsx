@@ -132,23 +132,25 @@ const paperVariants: Variants = {
 function PreviewArt({ preview }: { preview: Preview }) {
   if (preview.kind === 'certificate') {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-0.5 bg-[#f6f2e7] px-3 text-center text-[#2b2617]">
-        <span className="text-[6px] font-bold uppercase tracking-[0.3em] text-[#9a8853]">
+      // DIUBAH: Background dan teks disamakan dengan nuansa biru Project
+      <div className="flex h-full flex-col items-center justify-center gap-0.5 bg-[#1e3a8a] px-3 text-center text-white">
+        <span className="text-[6px] font-bold uppercase tracking-[0.3em] text-[#93c5fd]">
           Certificate
         </span>
         <span className="font-serif text-[11px] leading-tight font-semibold">{preview.title}</span>
-        <span className="mt-0.5 h-px w-8 bg-[#c9b98a]" />
-        <span className="text-[6px] tracking-wider text-[#8b7d52] uppercase">{preview.sub}</span>
+        <span className="mt-0.5 h-px w-8 bg-[#38bdf8]" />
+        <span className="text-[6px] tracking-wider text-[#93c5fd] uppercase">{preview.sub}</span>
       </div>
     )
   }
 
   if (preview.kind === 'award') {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-1 bg-[radial-gradient(circle_at_top,#3a2f18,#15120b_72%)] px-3 text-center">
-        <Trophy className="h-5 w-5 text-amber-300/90" aria-hidden="true" />
-        <span className="text-[9px] font-semibold text-amber-100/90">{preview.title}</span>
-        <span className="text-[6px] tracking-[0.2em] text-amber-200/50 uppercase">
+      // DIUBAH: Background dan teks disamakan dengan nuansa biru Project
+      <div className="flex h-full flex-col items-center justify-center gap-1 bg-[#1d4ed8] px-3 text-center">
+        <Trophy className="h-5 w-5 text-[#38bdf8]" aria-hidden="true" />
+        <span className="text-[9px] font-semibold text-white">{preview.title}</span>
+        <span className="text-[6px] tracking-[0.2em] text-[#93c5fd] uppercase">
           {preview.sub}
         </span>
       </div>
@@ -217,13 +219,15 @@ function FolderCard({ folder, isActive, onSelect }: FolderCardProps) {
       >
         {/* ===== LAPISAN 1 — back cover + tab folder ===== */}
         <div
-          className={`absolute inset-x-0 bottom-0 top-6 z-0 rounded-2xl border border-white/10 bg-[#121318]/90 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-sm transition-colors duration-300 group-hover:border-white/20 ${
-            isActive ? 'bg-[#14161d]/95' : ''
+          // DIUBAH: Menggunakan warna biru yang sama dengan Projects (#1d4ed8)
+          className={`absolute inset-x-0 bottom-0 top-6 z-0 rounded-2xl border border-white/10 bg-[#1d4ed8]/90 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-sm transition-colors duration-300 group-hover:border-white/20 ${
+            isActive ? 'bg-[#2563eb]/95' : ''
           }`}
         />
         <div
-          className={`absolute top-0 right-6 z-0 h-9 w-28 rounded-t-2xl border border-b-0 border-white/10 bg-[#121318] transition-colors duration-300 group-hover:border-white/20 ${
-            isActive ? 'bg-[#14161d]' : ''
+          // DIUBAH: Menggunakan warna biru yang sama dengan Projects (#1d4ed8)
+          className={`absolute top-0 right-6 z-0 h-9 w-28 rounded-t-2xl border border-b-0 border-white/10 bg-[#1d4ed8] transition-colors duration-300 group-hover:border-white/20 ${
+            isActive ? 'bg-[#2563eb]' : ''
           }`}
         />
 
@@ -247,7 +251,8 @@ function FolderCard({ folder, isActive, onSelect }: FolderCardProps) {
 
         {/* ===== LAPISAN 3 — front cover (50% bawah) ===== */}
         <div
-          className={`absolute inset-x-0 bottom-0 z-20 flex h-[54%] flex-col justify-end rounded-2xl border border-white/10 bg-gradient-to-t from-[#0b0c10] via-[#101218]/95 to-[#171a21]/70 p-5 shadow-[0_-8px_24px_rgba(0,0,0,0.35)] backdrop-blur-[2px] transition-colors duration-300 group-hover:border-white/20 ${
+          // DIUBAH: Gradasi depan menyesuaikan biru Project
+          className={`absolute inset-x-0 bottom-0 z-20 flex h-[54%] flex-col justify-end rounded-2xl border border-white/10 bg-gradient-to-t from-[#172554] via-[#1e3a8a]/95 to-[#1d4ed8]/70 p-5 shadow-[0_-8px_24px_rgba(0,0,0,0.35)] backdrop-blur-[2px] transition-colors duration-300 group-hover:border-white/20 ${
             isActive ? 'border-white/20' : ''
           }`}
         >
