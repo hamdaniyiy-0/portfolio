@@ -45,7 +45,7 @@ export const profile = {
   welcome: ['Welcome to', 'My Portfolio'],
   // Subjudul hero (efek mengetik) — profesi yang ditampilkan bergantian.
   roles: ['React & Three.js Enthusiast', 'Junior Developer', 'UI Creative Coder'],
-  bio: 'Saya seorang junior developer yang bangun antarmuka interaktif dengan React, animasi halus, dan dunia 3D di browser. Belajar cepat, rapi dalam detail, dan selalu penasaran.',
+  bio: 'Saya Saya seorang siswa TKJ yang fokus pada jaringan komputer, administrasi server, dan perakitan PC. Selalu bersemangat untuk mempelajari teknologi baru dan siap terjun ke dunia industri yang selalu penasaran.',
   location: 'Indonesia',
   email: 'hamdani.firmansyah@example.com', // ganti dengan email aslimu
   school: 'SMK Negeri 1',
@@ -146,8 +146,20 @@ export const projects = [
   },
   {
     title: 'Poster K3 & Media Informasi (PKL)',
-    description: 'Selama melaksanakan Praktik Kerja Lapangan (PKL) di PT. Corinthian Industries Indonesia, saya diberikan tanggung jawab untuk merancang dan membuat poster media informasi untuk kebutuhan internal perusahaan. Proyek ini bertujuan untuk menyampaikan informasi SOP, himbauan K3, dan aturan perusahaan secara visual agar lebih efektif, menarik, dan mudah dipahami oleh para karyawan di area produksi.',
+    description: 'Merancang poster media informasi internal selama PKL di PT. Corinthian Industries Indonesia. Proyek ini menyampaikan SOP, himbauan K3, dan aturan perusahaan secara visual agar lebih efektif dan mudah dipahami karyawan di area produksi.',
     image: '/images/pkl.png',
+  },
+  {
+    title: "Firewall & Blocking Situs (MikroTik)",
+    description: "Konfigurasi Firewall Filter Rules pada MikroTik menggunakan metode 'Address List' untuk memblokir akses situs tertentu. Proyek ini menciptakan lingkungan internet yang aman, produktif, dan sesuai kebijakan sekolah.",
+    image: "/images/firewall.png", 
+    // link: "#" // (Buka komentar jika komponenmu membutuhkan properti link)
+  },
+    {
+    title: "Video Tutorial: Sharing Folder & File",
+    description: "Memproduksi video tutorial singkat (step-by-step) mengenai cara sharing folder antar komputer dalam jaringan lokal (LAN), sekaligus melatih kemampuan komunikasi visual untuk menyampaikan materi IT kepada pemula",
+    image: "/images/sharing.png",
+    // link: "#" // (Buka komentar jika komponenmu membutuhkan properti link)
   },
 ]
 

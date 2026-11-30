@@ -34,7 +34,12 @@ const TECH_LOGOS = {
  * dengan glow kursor, dan pratinjau sticky di kanan.
  */
 export default function ProjectDetail({ slug }) {
-  const project = projects.find((p) => p.title === slug)
+  // 1. Ubah URL (slug) menjadi huruf kecil dan ganti strip (-) atau %20 menjadi spasi
+  const decodedSlug = decodeURIComponent(slug || '').toLowerCase().replace(/-/g, ' ');
+  
+  // 2. Cari proyek yang judulnya cocok (abaikan huruf besar/kecil)
+  const project = projects.find((p) => p.title.toLowerCase() === decodedSlug)
+
   const ProjectIcon = project?.icon
   const previewImage = project ? project.preview || project.image : ''
 
@@ -102,7 +107,7 @@ export default function ProjectDetail({ slug }) {
                 Technologies Used
               </h2>
               <div className="project-detail-tech-list">
-                {project.tech.map((t) => {
+                {project.tech?.map((t) => {
                   const key = TECH_LOGOS[t]
                   return (
                     <span className="project-detail-tech-chip" key={t}>
