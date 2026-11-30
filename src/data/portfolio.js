@@ -144,6 +144,11 @@ export const projects = [
     category: 'NETWORKING',
     icon: Cable,
   },
+  {
+    title: 'Poster K3 & Media Informasi (PKL)',
+    description: 'Selama melaksanakan Praktik Kerja Lapangan (PKL) di PT. Corinthian Industries Indonesia, saya diberikan tanggung jawab untuk merancang dan membuat poster media informasi untuk kebutuhan internal perusahaan. Proyek ini bertujuan untuk menyampaikan informasi SOP, himbauan K3, dan aturan perusahaan secara visual agar lebih efektif, menarik, dan mudah dipahami oleh para karyawan di area produksi.',
+    image: '/images/pkl.png',
+  },
 ]
 
 /* ============ TECH STACK (tab "Tech Stack" di section Portfolio) ============
