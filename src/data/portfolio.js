@@ -38,13 +38,13 @@ export const profile = {
   name: 'HAMDANI FIRMANSYAH',
   initials: 'HF', // dipakai untuk monogram footer & kartu Lanyard
   shortName: 'Hamdani',
-  role: 'React & Three.js Enthusiast',
-  tagline: 'Junior Developer',
+  role: 'Network & Infrastructure Enthusiast',
+  tagline: 'IT Support & Networking',
   // Judul hero DUA BARIS: baris pertama tampil dengan gradien biru,
   // baris kedua dengan warna putih (lihat Hero.jsx).
   welcome: ['Welcome to', 'My Portfolio'],
   // Subjudul hero (efek mengetik) — profesi yang ditampilkan bergantian.
-  roles: ['React & Three.js Enthusiast', 'Junior Developer', 'UI Creative Coder'],
+  roles: ['Network & Infrastructure Enthusiast', 'IT Support & Networking', 'UI Creative Coder'],
   bio: 'Saya Saya seorang siswa TKJ yang fokus pada jaringan komputer, administrasi server, dan perakitan PC. Selalu bersemangat untuk mempelajari teknologi baru dan siap terjun ke dunia industri yang selalu penasaran.',
   location: 'Indonesia',
   email: 'hamdani.firmansyah@example.com', // ganti dengan email aslimu
