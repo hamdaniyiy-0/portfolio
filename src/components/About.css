@@ -44,18 +44,33 @@
   line-height: 0.98;
   display: flex;
 }
-.about-title > span:last-child {
-  -webkit-text-fill-color: transparent;
-  background: linear-gradient(105deg, #fff 8%, #8e98a8 58%, #464c57 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
+/* ============ Teks About dengan BlurText ============ */
+.about-blur-greeting {
+  color: #9ca3af;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.3;
+  display: block;
 }
-.about-title-greeting {
-  color: #3478ff;
-  -webkit-text-fill-color: transparent;
-  background: linear-gradient(100deg, #3c83ff 5%, #2056c7 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
+.about-blur-name {
+  color: #ffffff;
+  margin: 0.5rem 0 1.5rem;
+  font-size: clamp(2.4rem, 5vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.05;
+  display: block;
+}
+.about-blur-portfolio {
+  color: #3b82f6;
+  margin: 0 0 0.9rem;
+  font-size: 1.875rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0;
+  line-height: 1.2;
+  display: block;
 }
 
 .about-action {

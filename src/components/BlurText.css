@@ -1,0 +1,17 @@
+/* Kata/baris tetap inline-block agar transform & blur tidak menggeser layout. */
+.blur-text-word {
+  display: inline-block;
+  will-change: filter, transform, opacity;
+}
+
+.blur-text-line {
+  display: block;
+  will-change: filter, transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blur-text-word,
+  .blur-text-line {
+    will-change: auto;
+  }
+}

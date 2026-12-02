@@ -1,5 +1,6 @@
 import { ArrowUpRight, FileText } from 'lucide-react'
 import { profile } from '../data/portfolio'
+import BlurText from './BlurText'
 import StarBorder from './StarBorder'
 import './About.css'
 
@@ -10,9 +11,6 @@ import './About.css'
  * Efek Spider-Man dihapus (aset tidak ada di proyek ini).
  */
 export default function About() {
-  const [first, ...rest] = profile.name.split(' ')
-  const last = rest.join(' ')
-
   return (
     <section className="about-root-section" id="About" aria-labelledby="about-section-heading">
       <h2 className="section-display-title" id="about-section-heading">
@@ -22,12 +20,46 @@ export default function About() {
       <div className="about-container-inner">
         <div className="about-intro">
           <h2 className="about-title" id="about-title">
-            <span className="about-title-greeting">Hi, I&apos;m</span>
-            <span>
-              {first}
-              <br />
-              {last}
-            </span>
+            <BlurText
+              text="Hi, I'm"
+              effect="blur"
+              animateBy="words"
+              direction="top"
+              staggerFrom="start"
+              trigger="view"
+              delay={150}
+              stepDuration={0.38}
+              blur={9}
+              distance={36}
+              className="about-blur-greeting"
+            />
+            <BlurText
+              text={profile.name}
+              effect="blur"
+              animateBy="words"
+              direction="top"
+              staggerFrom="start"
+              trigger="view"
+              delay={300}
+              stepDuration={0.42}
+              stagger={0.07}
+              blur={10}
+              distance={44}
+              className="about-blur-name"
+            />
+            <BlurText
+              text="Portfolio"
+              effect="blur"
+              animateBy="words"
+              direction="top"
+              staggerFrom="start"
+              trigger="view"
+              delay={560}
+              stepDuration={0.4}
+              blur={8}
+              distance={30}
+              className="about-blur-portfolio"
+            />
           </h2>
           <StarBorder
             as="a"
@@ -75,7 +107,7 @@ export default function About() {
             React, animasi halus, dan dunia 3D di browser.
           </p>
           <p>
-            Belajar cepat, rapi dalam detail, dan selalu penasaran — kini menempuh pendidikan di{' '}
+            Belajar cepat, rapi dalam detail, dan selalu penasaran — kini sedang menempuh pendidikan di{' '}
             <strong>SMK AL-HADIID 1 CILEUNGSI</strong>.
           </p>
           <StarBorder

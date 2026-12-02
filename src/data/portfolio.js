@@ -13,6 +13,7 @@ import {
   Globe,
   Code2,
   Cable,
+  Palette,
 } from 'lucide-react'
 import GithubIcon from '../components/icons/GithubIcon'
 import InstagramIcon from '../components/icons/InstagramIcon'
@@ -146,8 +147,16 @@ export const projects = [
   },
   {
     title: 'Poster K3 & Media Informasi (PKL)',
-    description: 'Merancang poster media informasi internal selama PKL di PT. Corinthian Industries Indonesia. Proyek ini menyampaikan SOP, himbauan K3, dan aturan perusahaan secara visual agar lebih efektif dan mudah dipahami karyawan di area produksi.',
+    description:
+      'Selama melaksanakan Praktik Kerja Lapangan (PKL) di PT. Corinthian Industries Indonesia, saya diberikan tanggung jawab untuk merancang dan membuat poster media informasi untuk kebutuhan internal perusahaan. Proyek ini bertujuan untuk menyampaikan informasi SOP, himbauan K3, dan aturan perusahaan secara visual agar lebih efektif, menarik, dan mudah dipahami oleh para karyawan di area produksi.',
+    tech: ['Graphic Design', 'Media', 'PKL'],
+    link: '',
+    live: '',
+    preview: '',
     image: '/images/pkl.png',
+    gradient: 'linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #38bdf8 100%)',
+    category: 'GRAPHIC DESIGN',
+    icon: Palette,
   },
   {
     title: "Firewall & Blocking Situs (MikroTik)",

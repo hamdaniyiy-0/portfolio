@@ -65,6 +65,37 @@
   line-height: 1.05;
 }
 
+/* ============ Teks Hero dengan BlurText ============ */
+/* Ukuran mengikuti text-6xl / md:text-7xl, dengan clamp agar tetap
+   responsif di layar kecil tanpa layout shift saat animasi berjalan. */
+.hero-blur-heading {
+  letter-spacing: -0.025em;
+  margin: 0;
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  display: block;
+}
+.hero-blur-welcome {
+  color: #3b82f6;
+}
+.hero-blur-portfolio {
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+.hero-blur-subtitle {
+  color: #22d3ee;
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  display: block;
+}
+.hero-blur-description {
+  display: block;
+}
+
 .hero-typewriter-row {
   align-items: center;
   height: 34px;
@@ -239,8 +270,14 @@
   .hero-h1-white {
     font-size: clamp(2.25rem, 9vw, 3.4rem);
   }
+  .hero-blur-heading {
+    font-size: clamp(2.25rem, 9vw, 3.4rem);
+  }
   .hero-typewriter-row {
     justify-content: center;
+  }
+  .hero-blur-subtitle {
+    text-align: center;
   }
   .hero-description-copy {
     text-align: center;
