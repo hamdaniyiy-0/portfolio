@@ -13,6 +13,7 @@ import Portfolio from './components/Portfolio'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ProjectDetail from './components/ProjectDetail'
+import BackToTop from './components/BackToTop'
 
 /**
  * Aplikasi utama.
@@ -44,7 +45,12 @@ export default function App() {
 
   /* Halaman detail proyek — tanpa navbar, footer, dan latar ambient */
   if (projectSlug) {
-    return <ProjectDetail slug={projectSlug} />
+    return (
+      <>
+        <ProjectDetail slug={projectSlug} />
+        <BackToTop />
+      </>
+    )
   }
 
   return (
@@ -90,6 +96,8 @@ export default function App() {
             </main>
           </div>
         </div>
+
+        <BackToTop />
 
         {loading && <WelcomeLoader onDone={finishLoading} />}
       </div>

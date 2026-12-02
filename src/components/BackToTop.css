@@ -1,0 +1,98 @@
+/* ============ Tombol kembali ke atas ============ */
+/* Fixed di viewport, di luar zoom konten, dan di atas navbar (50). */
+.back-to-top {
+  position: fixed;
+  right: max(22px, env(safe-area-inset-right, 0px));
+  bottom: max(22px, env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid #2c67ed66;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #111b30f2, #070a14f5);
+  color: #dbeafe;
+  box-shadow:
+    0 10px 30px #00000073,
+    inset 0 1px 0 #ffffff14;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.94);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0s linear 0.25s,
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0s linear 0s,
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.back-to-top:hover {
+  color: #ffffff;
+  border-color: #60a5fa;
+  background: linear-gradient(160deg, #1a2c52f2, #0b1224f7);
+  box-shadow:
+    0 0 0 4px #2c67ed24,
+    0 12px 34px #2c67ed4d;
+  transform: translateY(-3px) scale(1.05);
+}
+
+.back-to-top:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.back-to-top-icon {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.back-to-top:hover .back-to-top-icon {
+  transform: translateY(-2px);
+}
+
+@media (width <= 767px) {
+  .back-to-top {
+    right: max(16px, env(safe-area-inset-right, 0px));
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top,
+  .back-to-top.is-visible,
+  .back-to-top:hover,
+  .back-to-top:active,
+  .back-to-top-icon {
+    transition: none;
+    transform: none;
+  }
+}
