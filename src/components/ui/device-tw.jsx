@@ -1,191 +1,278 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './device-tw.css'
 
-const DEFAULT_TILT = { x: -12, y: 3 }
 const DRAG_THRESHOLD = 4
+const DEFAULT_TILT = 8
+const DEFAULT_ROTATE_Y = -12
+const DEFAULT_ROTATE_X = 6
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
 /**
  * device-tw — mockup HP 3D bergaya studio.
  *
- * Padanan lokal untuk komponen ReactBits Pro "Device" (registry
- * `@reactbits-starter/device-tw`). API sengaja dibuat sama agar bisa
- * diganti langsung dengan versi resmi bila license key tersedia.
+ * Padanan lokal untuk komponen ReactBits Pro "Device"
+ * (`@reactbits-starter/device-tw`). Registry resmi tersebut memerlukan
+ * license key Pro, jadi komponen ini dibuat ulang dengan API yang sama
+ * agar bisa diganti langsung bila license tersedia.
  *
  * Props:
- * - width        : lebar frame HP dalam px.
- * - finish       : 'titanium' | 'graphite' | 'gold'.
- * - bezel        : skala ketebalan bezel.
- * - reflection   : intensitas pantulan kaca (0-1).
- * - intro        : animasi masuk.
- * - isScrollable : konten di dalam layar bisa di-scroll.
- * - interactive  : frame miring mengikuti kursor.
- * - drag         : HP bisa diputar dengan drag mouse.
+ * - width       : lebar frame HP dalam px.
+ * - frameColor  : warna dasar bodi HP.
+ * - bezel       : skala ketebalan bezel.
+ * - reflection  : intensitas pantulan kaca (0-1).
+ * - shadow      : intensitas bayangan di bawah HP (0-1).
+ * - tilt        : kekuatan efek miring saat kursor bergerak (derajat).
+ * - rotateX     : kemiringan awal sumbu X (derajat).
+ * - rotateY     : kemiringan awal sumbu Y (derajat).
+ * - interactive : frame miring mengikuti kursor.
+ * - drag        : HP bisa diputar dengan drag mouse.
+ * - isScrollable: konten di dalam layar boleh di-scroll.
+ * - intro       : animasi fade masuk (tidak mengunci transform).
  *
- * Konten di dalam layar tetap bisa diklik dan di-scroll. Drag memakai
- * pointer mouse dan tidak memanggil preventDefault, sehingga klik pada
- * tombol/link tetap berfungsi selama pointer tidak bergerak melewati
- * ambang drag.
+ * Catatan interaksi:
+ * Drag dimulai lewat fase capture, sehingga tetap bekerja walaupun
+ * konten di dalam layar memanggil `stopPropagation()` pada event pointer.
+ * Gerakan di bawah 4px dianggap klik biasa; gerakan di atas 4px memutar
+ * HP dan klik setelahnya diblokir agar tombol tidak tertekan tak sengaja.
  */
 export default function Device({
   children,
   width = 320,
-  finish = 'titanium',
+  frameColor = '#c9ced6',
   bezel = 1,
   reflection = 1,
-  intro = true,
-  isScrollable = false,
+  shadow = 1,
+  float = 0,
+  lift = 0,
+  tilt = DEFAULT_TILT,
+  rotateX,
+  rotateY = DEFAULT_ROTATE_Y,
   interactive = false,
   drag = false,
+  isScrollable = false,
+  intro = false,
   className = '',
   ...rest
 }) {
   const stageRef = useRef(null)
-  const tiltRef = useRef(DEFAULT_TILT)
-  const baseTiltRef = useRef(DEFAULT_TILT)
-  const didDragRef = useRef(false)
-  const [tilt, setTilt] = useState(DEFAULT_TILT)
+  const initialTiltRef = useRef({
+    // Bila `rotateX` tidak diberikan, `tilt` menjadi kemiringan awal
+    // supaya HP tidak tampak gepeng sejak render pertama.
+    x: Number.isFinite(rotateX)
+      ? rotateX
+      : Number.isFinite(tilt)
+        ? tilt * 0.5
+        : DEFAULT_ROTATE_X,
+    y: Number.isFinite(rotateY) ? rotateY : DEFAULT_ROTATE_Y,
+  })
+  const [currentTilt, setCurrentTilt] = useState(initialTiltRef.current)
+  const tiltRef = useRef(initialTiltRef.current)
+  const baseTiltRef = useRef(initialTiltRef.current)
+  const dragStateRef = useRef(null)
+  const cleanupDragRef = useRef(null)
+  const hoverFrameRef = useRef(0)
   const [isDragging, setIsDragging] = useState(false)
+  const [introDone, setIntroDone] = useState(!intro)
+
+  // Bersihkan listener dan frame hover bila komponen dilepas saat aktif.
+  useEffect(
+    () => () => {
+      cleanupDragRef.current?.()
+      if (hoverFrameRef.current) cancelAnimationFrame(hoverFrameRef.current)
+    },
+    [],
+  )
 
   const applyTilt = (next) => {
-    tiltRef.current = next
-    setTilt(next)
+    const safe = {
+      x: clamp(next.x, -48, 48),
+      y: clamp(next.y, -68, 68),
+    }
+    tiltRef.current = safe
+    setCurrentTilt(safe)
   }
 
-  const handlePointerMove = (event) => {
-    if (!interactive || isDragging || event.pointerType !== 'mouse') return
-    const rect = stageRef.current?.getBoundingClientRect()
-    if (!rect) return
-    const px = (event.clientX - rect.left) / rect.width - 0.5
-    const py = (event.clientY - rect.top) / rect.height - 0.5
-    const base = baseTiltRef.current
-    applyTilt({
-      x: clamp(base.x - py * 7, -38, 38),
-      y: clamp(base.y + px * 9, -48, 48),
-    })
-  }
-
-  const handlePointerLeave = () => {
-    if (isDragging) return
-    applyTilt(baseTiltRef.current)
-  }
-
-  const handlePointerDown = (event) => {
+  const handlePointerDownCapture = (event) => {
     if (!drag || event.pointerType !== 'mouse' || event.button !== 0) return
+
+    if (hoverFrameRef.current) {
+      cancelAnimationFrame(hoverFrameRef.current)
+      hoverFrameRef.current = 0
+    }
 
     const start = {
       x: event.clientX,
       y: event.clientY,
-      tiltX: tiltRef.current.x,
-      tiltY: tiltRef.current.y,
+      base: baseTiltRef.current,
+      moved: false,
     }
-
-    didDragRef.current = false
+    dragStateRef.current = start
     setIsDragging(true)
 
-    /* Listener dipasang langsung (bukan lewat useEffect) supaya drag
-       tetap mulus bahkan ketika mouse bergerak sangat cepat. */
     const handleMove = (moveEvent) => {
+      if (dragStateRef.current !== start) return
+
       const dx = moveEvent.clientX - start.x
       const dy = moveEvent.clientY - start.y
 
-      if (!didDragRef.current && Math.hypot(dx, dy) > DRAG_THRESHOLD) {
-        didDragRef.current = true
+      if (!start.moved) {
+        if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return
+        start.moved = true
       }
 
+      // 0.34 derajat per piksel: cukup responsif tanpa membuat HP liar.
       applyTilt({
-        x: clamp(start.tiltX - dy * 0.22, -32, 32),
-        y: clamp(start.tiltY + dx * 0.28, -42, 42),
+        x: start.base.x - dy * 0.34,
+        y: start.base.y + dx * 0.34,
       })
+
+      if (moveEvent.cancelable) moveEvent.preventDefault()
     }
 
-    const handleUp = () => {
-      window.removeEventListener('pointermove', handleMove)
-      window.removeEventListener('pointerup', handleUp)
-      window.removeEventListener('pointercancel', handleUp)
-      baseTiltRef.current = tiltRef.current
+    const finishDrag = () => {
+      const didMove = start.moved
+      cleanupDragRef.current?.()
+      cleanupDragRef.current = null
+      dragStateRef.current = null
       setIsDragging(false)
 
-      // Biarkan click event (jika ada) diproses dulu, baru reset.
-      if (didDragRef.current) {
-        window.setTimeout(() => {
-          didDragRef.current = false
-        }, 0)
+      if (!didMove) return
+
+      baseTiltRef.current = tiltRef.current
+
+      // Blokir tepat satu klik yang lahir dari gesture drag.
+      const blockClick = (clickEvent) => {
+        clickEvent.preventDefault()
+        clickEvent.stopPropagation()
       }
+      window.addEventListener('click', blockClick, true)
+      window.setTimeout(() => {
+        window.removeEventListener('click', blockClick, true)
+      }, 350)
     }
 
-    window.addEventListener('pointermove', handleMove)
-    window.addEventListener('pointerup', handleUp)
-    window.addEventListener('pointercancel', handleUp)
+    // Cegah drag bawaan browser (gambar/teks) yang bisa memicu
+    // `pointercancel` dan menghentikan rotasi di tengah gesture.
+    const blockNativeDrag = (nativeEvent) => nativeEvent.preventDefault()
+
+    const cleanup = () => {
+      window.removeEventListener('pointermove', handleMove, true)
+      window.removeEventListener('pointerup', finishDrag, true)
+      window.removeEventListener('pointercancel', finishDrag, true)
+      window.removeEventListener('dragstart', blockNativeDrag, true)
+      window.removeEventListener('selectstart', blockNativeDrag, true)
+    }
+
+    cleanupDragRef.current = cleanup
+    window.addEventListener('pointermove', handleMove, true)
+    window.addEventListener('pointerup', finishDrag, true)
+    window.addEventListener('pointercancel', finishDrag, true)
+    window.addEventListener('dragstart', blockNativeDrag, true)
+    window.addEventListener('selectstart', blockNativeDrag, true)
   }
 
-  /* Setelah drag, jangan teruskan click ke tombol/link di dalam layar. */
-  const handleClickCapture = (event) => {
-    if (!didDragRef.current) return
-    event.preventDefault()
-    event.stopPropagation()
+  const handlePointerMoveCapture = (event) => {
+    if (!interactive || dragStateRef.current) return
+
+    const stage = stageRef.current
+    if (!stage) return
+
+    const rect = stage.getBoundingClientRect()
+    if (!rect.width || !rect.height) return
+
+    const nx = clamp(((event.clientX - rect.left) / rect.width) * 2 - 1, -1, 1)
+    const ny = clamp(((event.clientY - rect.top) / rect.height) * 2 - 1, -1, 1)
+    const strength = Number.isFinite(tilt) ? tilt : DEFAULT_TILT
+    const next = {
+      x: baseTiltRef.current.x - ny * strength * 0.55,
+      y: baseTiltRef.current.y + nx * strength * 0.7,
+    }
+
+    if (hoverFrameRef.current) cancelAnimationFrame(hoverFrameRef.current)
+    hoverFrameRef.current = requestAnimationFrame(() => {
+      hoverFrameRef.current = 0
+      if (dragStateRef.current) return
+      applyTilt(next)
+    })
+  }
+
+  const handlePointerLeave = () => {
+    if (!interactive || dragStateRef.current) return
+    if (hoverFrameRef.current) {
+      cancelAnimationFrame(hoverFrameRef.current)
+      hoverFrameRef.current = 0
+    }
+    applyTilt(baseTiltRef.current)
   }
 
   const stageClassName = [
     'device-stage',
-    intro ? 'is-intro' : '',
+    intro && !introDone ? 'is-intro' : '',
     drag ? 'can-drag' : '',
+    interactive ? 'can-hover' : '',
     isDragging ? 'is-dragging' : '',
     className,
   ]
     .filter(Boolean)
     .join(' ')
 
+  const stageStyle = {
+    '--device-width': `${width}px`,
+    '--device-bezel': bezel,
+    '--device-frame-color': frameColor,
+    '--device-reflection': reflection,
+    '--device-shadow': shadow,
+    '--device-float': float,
+    '--device-lift': lift,
+  }
+
   return (
     <div
       ref={stageRef}
       className={stageClassName}
-      style={{
-        '--device-width': `${width}px`,
-        '--device-bezel': bezel,
-        '--device-reflection': reflection,
-      }}
-      onPointerMove={handlePointerMove}
+      style={stageStyle}
+      onPointerDownCapture={handlePointerDownCapture}
+      onPointerMoveCapture={handlePointerMoveCapture}
       onPointerLeave={handlePointerLeave}
-      onPointerDown={handlePointerDown}
-      onDragStartCapture={(event) => {
-        if (drag) event.preventDefault()
+      onDragStartCapture={(event) => event.preventDefault()}
+      onAnimationEnd={(event) => {
+        if (event.animationName === 'deviceIntro') setIntroDone(true)
       }}
-      onClickCapture={handleClickCapture}
       {...rest}
     >
-      <span className="device-aura" aria-hidden="true" />
+      <div className="device-aura" aria-hidden="true" />
+      <div className="device-shadow" aria-hidden="true" />
 
       <div
         className="device-tilt"
-        style={{ transform: `rotateY(${tilt.x}deg) rotateX(${tilt.y}deg)` }}
+        style={{ transform: `rotateY(${currentTilt.y}deg) rotateX(${currentTilt.x}deg)` }}
       >
-        <div className="device-frame" data-finish={finish}>
-          <span className="device-key device-key--silent" aria-hidden="true" />
-          <span className="device-key device-key--volume-up" aria-hidden="true" />
-          <span className="device-key device-key--volume-down" aria-hidden="true" />
-          <span className="device-key device-key--power" aria-hidden="true" />
+        {/* Lapisan belakang memberi ketebalan bodi saat HP diputar. */}
+        <div className="device-side device-side--back" aria-hidden="true" />
+        <div className="device-side device-side--mid" aria-hidden="true" />
 
-          <div className="device-screen">
-            <div
-              className={`device-content${isScrollable ? ' is-scrollable hide-scrollbar' : ''}`}
-              tabIndex={isScrollable ? 0 : undefined}
-              role={isScrollable ? 'region' : undefined}
-              aria-label={isScrollable ? 'Konten website di dalam layar HP' : undefined}
-            >
-              {children}
+        <div className="device-body">
+          <div className="device-frame">
+            <span className="device-btn device-btn--power" aria-hidden="true" />
+            <span className="device-btn device-btn--volume-up" aria-hidden="true" />
+            <span className="device-btn device-btn--volume-down" aria-hidden="true" />
+
+            <div className="device-screen">
+              <div
+                className="device-content"
+                data-scrollable={isScrollable ? 'true' : 'false'}
+              >
+                {children}
+              </div>
+              <div className="device-island" aria-hidden="true" />
+              <div className="device-glare" aria-hidden="true" />
             </div>
-
-            <span className="device-island" aria-hidden="true">
-              <span className="device-camera" />
-            </span>
-
-            <span className="device-reflection" aria-hidden="true" />
-            <span className="device-home-indicator" aria-hidden="true" />
           </div>
         </div>
       </div>
     </div>
   )
 }
+
+export { Device }

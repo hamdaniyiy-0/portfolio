@@ -1,29 +1,38 @@
-import Device from './ui/device-tw'
+import { Device } from '@/components/ui/device-tw'
 import MobileSiteContent from './MobileSiteContent'
 import './DeviceShowcase.css'
 
 /**
  * Panel kanan section "Code a Little. Create a Lot."
  *
- * Isi layar HP memakai versi mobile-responsive dari website (data profil,
- * proyek, dan kontak yang sama). Tidak ada komponen Device kedua di dalam
- * layar dan tidak ada trik transform-scale, sehingga tidak ada render
- * ganda / "inception" yang membuat halaman berat.
+ * HP dirender dengan tiga lapisan bodi supaya punya ketebalan nyata saat
+ * diputar. Konten memakai versi mobile dari website utama, sehingga data
+ * profil, proyek, dan kontak tetap sama dengan halaman desktop.
  */
 export default function DeviceShowcase() {
   return (
-    <div className="device-showcase">
+    <div className="device-showcase-root w-full min-h-[600px] flex items-center justify-center relative">
       <Device
-        drag
-        interactive
-        isScrollable
+        frameColor="#efeffa"
+        interactive={true}
+        drag={true}
+        isScrollable={true}
         width={320}
-        finish="titanium"
-        intro
-        bezel={1}
+        tilt={15}
+        rotateY={10}
         reflection={1}
+        shadow={1}
+        float={1}
+        lift={1}
       >
-        <MobileSiteContent />
+        <div
+          className="device-scroll-surface w-full h-full bg-[#0a0a0a] overflow-y-auto hide-scrollbar"
+          onPointerDown={(event) => event.stopPropagation()}
+          onPointerMove={(event) => event.stopPropagation()}
+          onPointerUp={(event) => event.stopPropagation()}
+        >
+          <MobileSiteContent />
+        </div>
       </Device>
     </div>
   )

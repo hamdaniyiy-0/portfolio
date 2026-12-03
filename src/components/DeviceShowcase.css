@@ -1,44 +1,96 @@
 /* ============ Panel HP 3D ============ */
-.device-showcase {
+
+/*
+ * Tailwind utilities tidak di-generate oleh project ini karena
+ * `src/index.css` tidak meng-import `tailwindcss`. Kelas yang dipakai di
+ * markup tetap dipertahankan, lalu perilakunya dipetakan di sini agar
+ * layout tidak bergantung pada utility yang tidak ada.
+ */
+.device-showcase-root {
   position: relative;
   width: 100%;
-  height: 600px;
-  min-width: 0;
-  overflow: hidden;
+  min-height: 600px;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: visible;
+  perspective: 1200px;
+  perspective-origin: 50% 45%;
+  transform-style: preserve-3d;
   isolation: isolate;
 }
 
-.device-showcase::before {
-  content: '';
-  position: absolute;
-  inset: 7% 3% 2%;
-  border-radius: 50%;
-  background:
-    radial-gradient(closest-side, #2c67ed33, transparent 72%),
-    radial-gradient(closest-side at 70% 65%, #22d3ee1f, transparent 68%);
-  filter: blur(26px);
-  pointer-events: none;
-  z-index: -1;
+/* Fallback utility untuk wrapper luar. */
+.device-showcase-root.w-full {
+  width: 100%;
 }
 
-/* Ruang untuk frame HP (320px) + bayangan. */
-.device-showcase .device-stage {
-  margin-top: 4px;
+.device-showcase-root.min-h-\[600px\] {
+  min-height: 600px;
 }
 
-/* Di atas 420px frame HP bisa lebih lebar, jadi beri tinggi 700px
-   agar seluruh bodi HP tetap terlihat tanpa terpotong. */
-@media (width >= 421px) {
-  .device-showcase {
-    height: 700px;
+.device-showcase-root.flex {
+  display: flex;
+}
+
+.device-showcase-root.items-center {
+  align-items: center;
+}
+
+.device-showcase-root.justify-center {
+  justify-content: center;
+}
+
+.device-showcase-root.relative {
+  position: relative;
+}
+
+/* Permukaan scroll di dalam layar HP. */
+.device-scroll-surface {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #0a0a0a;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.device-scroll-surface::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Fallback utility untuk permukaan scroll. */
+.device-scroll-surface.w-full {
+  width: 100%;
+}
+
+.device-scroll-surface.h-full {
+  height: 100%;
+}
+
+.device-scroll-surface.overflow-y-auto {
+  overflow-y: auto;
+}
+
+.device-scroll-surface.bg-\[\#0a0a0a\] {
+  background: #0a0a0a;
+}
+
+@media (width <= 760px) {
+  .device-showcase-root {
+    min-height: 540px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .device-showcase::before {
-    filter: blur(22px);
+@media (width <= 480px) {
+  .device-showcase-root {
+    min-height: 500px;
   }
 }
