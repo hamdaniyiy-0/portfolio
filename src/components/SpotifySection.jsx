@@ -1,12 +1,13 @@
 import { ExternalLink } from 'lucide-react'
-import Terminal from './Terminal'
+import DeviceShowcase from './DeviceShowcase'
 import StarBorder from './StarBorder'
 import './SpotifySection.css'
 
 /**
  * Section "Code a Little. Create a Lot." — kartu gradien 2 kolom:
  * salinan kiri + tombol "Explore My Projects" (smooth scroll ke section
- * Portofolio di halaman yang sama), terminal interaktif di kanan.
+ * Portofolio di halaman yang sama), website desktop yang diskalakan ke
+ * dalam layar HP 3D di panel kanan.
  */
 export default function SpotifySection() {
   const goToProjects = (event) => {
@@ -19,13 +20,14 @@ export default function SpotifySection() {
       <div className="spotify-card">
         <div className="spotify-copy">
           <h2 id="spotify-section-heading">
-            Code a Little.
+            Experience the Interface.
             <br />
-            <span>Create a Lot.</span>
+            <span>Explore the Code.</span>
           </h2>
           <p className="spotify-description">
-            Rasa Penasaran, ide, dan rasa penasaran selalu menemani proses saya dalam belajar,
-            bereksperimen, dan menciptakan sesuatu yang baru.
+            Daripada sekadar membaca teks, silakan jelajahi langsung portofolio saya. Geser layar
+            di dalam perangkat untuk melihat bagaimana saya merancang pengalaman digital, dari
+            kode hingga desain antarmuka.
           </p>
           <StarBorder
             as="a"
@@ -47,7 +49,7 @@ export default function SpotifySection() {
           </StarBorder>
         </div>
 
-        <Terminal />
+        <DeviceShowcase />
       </div>
     </section>
   )

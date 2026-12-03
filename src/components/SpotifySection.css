@@ -1,4 +1,4 @@
-/* Section Spotify — presisi referensi (panel kanan: Terminal) */
+/* Section Spotify — presisi referensi (panel kanan: mockup HP 3D) */
 
 .spotify-section {
   padding: 64px 24px 140px;
@@ -41,17 +41,18 @@
 }
 .spotify-copy h2 {
   -webkit-text-fill-color: transparent;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
   overflow-wrap: anywhere;
   word-break: break-word;
   background: linear-gradient(105deg, #fff 8%, #8e98a8 58%, #464c57 100%);
   -webkit-background-clip: text;
   background-clip: text;
   max-width: 100%;
-  margin: 0 0 20px;
-  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  margin: 0 0 18px;
+  font-size: clamp(1.85rem, 3.4vw, 2.85rem);
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 .spotify-copy h2 span {
   color: #3478ff;
@@ -62,9 +63,9 @@
 }
 .spotify-description {
   color: #94a3b8;
-  max-width: 390px;
+  max-width: 430px;
   margin: 0;
-  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  font-size: clamp(0.94rem, 1.45vw, 1.02rem);
   line-height: 1.75;
 }
 
@@ -101,7 +102,7 @@
   }
   .spotify-copy h2 {
     max-width: 100%;
-    font-size: clamp(2rem, 8vw, 2.8rem);
+    font-size: clamp(1.75rem, 7.4vw, 2.35rem);
   }
 }
 
