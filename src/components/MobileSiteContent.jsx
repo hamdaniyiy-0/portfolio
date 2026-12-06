@@ -88,7 +88,7 @@ export default function MobileSiteContent() {
 
         <figure className="phone-preview">
           <img
-            src="/images/projects/portfolio.png"
+            src="/images/projects/portfolio.webp"
             alt="Pratinjau website portfolio Hamdani"
             loading="lazy"
             decoding="async"

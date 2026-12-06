@@ -9,6 +9,9 @@
   display: flex;
   position: relative;
   overflow: visible;
+  /* Batasi scope render tanpa memotong isi: hero memang tidak punya
+     elemen dekoratif yang keluar dari kotaknya. */
+  contain: layout paint style;
 }
 @media (width >= 1024px) {
   .hero-root-section {
@@ -44,6 +47,40 @@
   gap: 2px;
   margin-bottom: 0.75rem;
   display: flex;
+  width: 100%;
+  max-width: 42rem; /* setara max-w-2xl */
+}
+
+/* ===== GhostType heading ===== */
+/* Tailwind utility tidak aktif di build ini, jadi ukuran font/jarak
+   heading ditegakkan lewat CSS agar sama dengan text-5xl / md:text-7xl. */
+.hero-ghost-frame {
+  position: relative;
+  width: 100%;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+}
+.hero-ghost-sizer,
+.hero-ghost-stage .ghost-type {
+  margin: 0 0 1rem; /* setara mb-4 */
+  font-size: 3rem; /* text-5xl */
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  width: 100%;
+}
+.hero-ghost-stage .ghost-type {
+  color: #ffffff;
+}
+@media (width >= 768px) {
+  .hero-ghost-frame {
+    min-height: 200px;
+  }
+  .hero-ghost-sizer,
+  .hero-ghost-stage .ghost-type {
+    font-size: 4.5rem; /* md:text-7xl */
+  }
 }
 .hero-h1-gradient {
   letter-spacing: -0.025em;
@@ -142,6 +179,8 @@
   gap: 14px;
   margin-bottom: 2.25rem;
   display: flex;
+  will-change: opacity, transform;
+  backface-visibility: hidden;
 }
 /* ============ Tombol StarBorder ============ */
 /* Latar, border, dan bayangan lama dihapus; efek visual sepenuhnya
@@ -297,5 +336,16 @@
   }
   .hero-find-me-wrap {
     justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-social-icon-btn,
+  .hero-star-btn svg {
+    transition: none;
+  }
+
+  .hero-action-row {
+    will-change: auto;
   }
 }

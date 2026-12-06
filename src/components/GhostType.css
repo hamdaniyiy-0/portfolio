@@ -1,0 +1,76 @@
+/* GhostType — headline "menulis sendiri" dengan completion ala AI.
+   Struktur: base (biru) + completion (ghost putih transparan → solid) + cursor. */
+
+.ghost-type {
+  display: block;
+  /* cursor ikut turun mengikuti baseline baris terakhir */
+  line-height: inherit;
+}
+
+.ghost-type__base {
+  /* warna di-set inline lewat prop accentColor */
+  white-space: pre-wrap;
+}
+
+.ghost-type__completion {
+  white-space: pre-wrap;
+  /* transisi halus saat ghost (transparan) berubah menjadi solid */
+  transition: color 320ms ease;
+}
+
+.ghost-type__cursor {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.92em;
+  margin-left: 0.06em;
+  border-radius: 1px;
+  vertical-align: -0.06em;
+  animation: ghost-type-blink 1.05s steps(2, start) infinite;
+}
+
+@keyframes ghost-type-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Sizer tak terlihat: string terpanjang dengan font yang sama.
+   Tingginya menjadi tinggi tetap heading sehingga tombol di bawah
+   tidak ikut naik-turun saat teks GhostType berganti. */
+.hero-ghost-sizer {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+  margin-top: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Panggung overlay tempat GhostType benar-benar tampil. */
+.hero-ghost-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.hero-ghost-stage .ghost-type {
+  /* jangan pernah memaksa tinggi: biarkan sizer yang menentukan frame */
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghost-type__completion {
+    transition: none;
+  }
+  .ghost-type__cursor {
+    animation: none;
+    opacity: 1;
+  }
+}

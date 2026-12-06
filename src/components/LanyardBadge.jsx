@@ -99,6 +99,9 @@ function StaticBadge() {
           <img
             src={lanyard.config.frontImage}
             alt={`Kartu identitas ${profile.name} (pratinjau statis)`}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             draggable={false}
             onError={(event) => {
               // Gambar tidak bisa dimuat → sembunyikan (tanpa gambar pengganti)

@@ -75,7 +75,7 @@ export const projects = [
     link: '',
     live: '',
     preview: '',
-    image: '/images/projects/router.png',
+    image: '/images/projects/router.webp',
     gradient: 'linear-gradient(135deg, #0c4a6e 0%, #0284c7 48%, #22d3ee 100%)',
     category: 'NETWORKING',
     icon: Router,
@@ -88,7 +88,7 @@ export const projects = [
     link: '',
     live: '',
     preview: '',
-    image: '/images/projects/linux.png',
+    image: '/images/projects/linux.webp',
     gradient: 'linear-gradient(135deg, #312e81 0%, #4f46e5 48%, #a78bfa 100%)',
     category: 'LINUX SERVER',
     icon: Server,
@@ -101,7 +101,7 @@ export const projects = [
     link: '',
     live: '',
     preview: '',
-    image: '/images/projects/hardware.png',
+    image: '/images/projects/hardware.webp',
     gradient: 'linear-gradient(135deg, #134e4a 0%, #0f766e 48%, #2dd4bf 100%)',
     category: 'HARDWARE',
     icon: Monitor,
@@ -114,7 +114,7 @@ export const projects = [
     link: '',
     live: '',
     preview: '',
-    image: '/images/projects/webserver.png',
+    image: '/images/projects/webserver.webp',
     gradient: 'linear-gradient(135deg, #082f49 0%, #0369a1 48%, #38bdf8 100%)',
     category: 'WEB SERVER',
     icon: Globe,
@@ -127,7 +127,7 @@ export const projects = [
     link: '',
     live: '',
     preview: '',
-    image: '/images/projects/portfolio.png',
+    image: '/images/projects/portfolio.webp',
     gradient: 'linear-gradient(135deg, #3b0764 0%, #7c3aed 48%, #f472b6 100%)',
     category: 'FRONTEND',
     icon: Code2,
@@ -140,7 +140,7 @@ export const projects = [
     link: '',
     live: '',
     preview: '',
-    image: '/images/projects/utp.png',
+    image: '/images/projects/utp.webp',
     gradient: 'linear-gradient(135deg, #451a03 0%, #b45309 48%, #fbbf24 100%)',
     category: 'NETWORKING',
     icon: Cable,
@@ -153,7 +153,7 @@ export const projects = [
     link: '',
     live: '',
     preview: '',
-    image: '/images/pkl.png',
+    image: '/images/pkl.webp',
     gradient: 'linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #38bdf8 100%)',
     category: 'GRAPHIC DESIGN',
     icon: Palette,
@@ -161,13 +161,13 @@ export const projects = [
   {
     title: "Firewall & Blocking Situs (MikroTik)",
     description: "Konfigurasi Firewall Filter Rules pada MikroTik menggunakan metode 'Address List' untuk memblokir akses situs tertentu. Proyek ini menciptakan lingkungan internet yang aman, produktif, dan sesuai kebijakan sekolah.",
-    image: "/images/firewall.png", 
+    image: "/images/firewall.webp", 
     // link: "#" // (Buka komentar jika komponenmu membutuhkan properti link)
   },
     {
     title: "Video Tutorial: Sharing Folder & File",
     description: "Memproduksi video tutorial singkat (step-by-step) mengenai cara sharing folder antar komputer dalam jaringan lokal (LAN), sekaligus melatih kemampuan komunikasi visual untuk menyampaikan materi IT kepada pemula",
-    image: "/images/sharing.png",
+    image: "/images/sharing.webp",
     // link: "#" // (Buka komentar jika komponenmu membutuhkan properti link)
   },
 ]
@@ -198,14 +198,14 @@ export const certificates = [
     title: 'Olimpiade Jaringan Mikrotik 2026',
     issuer: 'Mikrotik & Citraweb Solusi Teknologi',
     date: '03 September 2026',
-    image: '/images/mikrotik.png',
+    image: '/images/mikrotik.webp',
     description: 'Peserta dalam Olimpiade Jaringan Mikrotik Antar SMK Tingkat Nasional.',
   },
   {
     title: 'Gemini Certified Student (K12)',
     issuer: 'Google for Education',
     date: '27 Agustus 2026',
-    image: '/images/gemini.png',
+    image: '/images/gemini.webp',
     description:
       'Sertifikasi kemampuan dasar penggunaan Google AI (Gemini) dalam bidang pendidikan.',
   },
@@ -213,7 +213,7 @@ export const certificates = [
     title: 'MikroTik Certified Network Associate (MTCNA)',
     issuer: 'MikroTikls SIA',
     date: '27 November 2026',
-    image: '/images/mtcna.png', 
+    image: '/images/mtcna.webp', 
     description: 'Sertifikasi jaringan komputer tingkat associate dari MikroTik.',
   },
 ]
@@ -227,21 +227,21 @@ export const awards = [
     issuer: 'MikroTik & Citraweb',
     description:
       'Participated in the 2026 National MikroTik Networking Olympiad for vocational high schools (SMK), demonstrating an interest in computer networking and MikroTik technologies.',
-    image: '/images/mikrotik.png',
+    image: '/images/mikrotik.webp',
   },
   {
     title: 'Gemini Certified Student (K12)',
     issuer: 'Google for Education',
     description:
       'Earned a student certification demonstrating knowledge, skills, and basic competencies in using Google AI in education.',
-    image: '/images/gemini.png',
+    image: '/images/gemini.webp',
   },
     {
     title: 'MikroTik Certified Network Associate (MTCNA)',
     issuer: 'MikroTikls SIA',
     description:
       'Successfully completed the appropriate training and certification requirements, recognized as a MikroTik Certified Network Associate.',
-    image: '/images/mtcna.png',
+    image: '/images/mtcna.webp',
   },
 ]
 
@@ -252,7 +252,7 @@ export const awards = [
    - `major`  -> jurusan (menggantikan `level` sebagai subtitle)
    - `tag`    -> pil kecil di bawah jurusan (opsional)
    - `logo`   -> file di folder `public/`, ditulis sebagai path absolut
-                 (contoh: `/images/logo-alhadiid.png`).
+                 (contoh: `/images/logo-alhadiid.webp`).
    - `logoBadge` -> beri latar putih bulat + padding pada logo (opsional).
                  Bila gambar gagal dimuat, ikon kelulusan dipakai otomatis. */
 export const education = [
@@ -260,14 +260,14 @@ export const education = [
     school: 'SDN PASIRANGIN 03',
     level: 'Sekolah Dasar',
     years: '2015 – 2021',
-    logo: '/logo-sd.png',
+    logo: '/logo-sd.webp',
     logoBadge: true,
   },
   {
     school: 'SMP AL-HADIID CILEUNGSI',
     level: 'Sekolah Menengah Pertama',
     years: '2022 – 2025',
-    logo: '/images/logo-alhadiid.png',
+    logo: '/images/logo-alhadiid.webp',
   },
   {
     school: 'SMK AL-HADIID 1 CILEUNGSI',
@@ -275,7 +275,7 @@ export const education = [
     major: 'Teknik Komputer dan Jaringan',
     tag: 'Sekolah Menengah Kejuruan - TKJ',
     years: '2025 – 2027',
-    logo: '/logo-sekolah.png',
+    logo: '/logo-sekolah.webp',
   },
 ]
 
@@ -344,9 +344,9 @@ export const lanyard = {
     /* ==== GAMBAR HASIL EDIT MILIK ANDA (folder public/) ====
        Dipakai langsung oleh komponen Lanyard: depan, belakang, dan tali.
        Jangan diganti dengan gambar lain. */
-    frontImage: '/card-front.png',
-    backImage: '/card-back.png',
-    strapImage: '/band.png',
+    frontImage: '/card-front.webp',
+    backImage: '/card-back.webp',
+    strapImage: '/band.webp',
     cardColor: '#070b18',
     orientation: 'portrait',
     finish: 'glossy',

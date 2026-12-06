@@ -11,6 +11,9 @@
   display: flex;
   position: relative;
   overflow: hidden;
+  /* `overflow: hidden` sudah memotong isi; containment hanya membatasi
+     area layout/paint agar scroll tidak menghitung ulang seluruh halaman. */
+  contain: layout paint style;
 }
 
 .about-container-inner {

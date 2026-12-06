@@ -252,6 +252,7 @@ export default function Portfolio() {
               className="portfolio-cert-modal-image"
               src={activeCert.image}
               alt={`Sertifikat ${activeCert.title} — ${activeCert.issuer}`}
+              decoding="async"
             />
 
             <figcaption className="portfolio-cert-modal-caption">

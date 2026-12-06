@@ -251,7 +251,9 @@ const FluxLines = ({
       premultipliedAlpha: true,
       antialias: false,
       depth: false,
-      stencil: false
+      stencil: false,
+      // Minta GPU diskrit bila tersedia; hasil render tetap sama.
+      powerPreference: 'high-performance'
     });
     if (!container || !canvas || !gl) return undefined;
 

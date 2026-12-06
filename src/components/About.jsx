@@ -91,6 +91,8 @@ export default function About() {
               src={profile.photos.real}
               alt={`Foto ${profile.name}`}
               loading="lazy"
+              decoding="async"
+              fetchPriority="low"
               onError={(e) => {
                 e.currentTarget.style.display = 'none'
               }}

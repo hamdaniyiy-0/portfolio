@@ -415,7 +415,13 @@ export default function Contact() {
                 comments.map((c) => (
                   <article className="contact-comment-item" key={c.id}>
                     {c.photo_url ? (
-                      <img className="contact-comment-avatar" src={c.photo_url} alt="" loading="lazy" />
+                      <img
+                        className="contact-comment-avatar"
+                        src={c.photo_url}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
                     ) : (
                       <span className="contact-comment-avatar contact-comment-avatar-fallback" aria-hidden="true">
                         {c.name.slice(0, 1).toUpperCase()}

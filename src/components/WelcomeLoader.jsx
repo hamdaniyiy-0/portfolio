@@ -9,7 +9,7 @@ import './WelcomeLoader.css'
  * Saat selesai, layar meluncur ke atas (translateY(-100%)).
  */
 
-const ASSETS = ['/card-front.png', '/card-back.png', '/band.png', '/foto-asli.png']
+const ASSETS = ['/card-front.webp', '/card-back.webp', '/band.webp', '/foto-asli.png']
 
 function preload(urls) {
   return Promise.all(
@@ -17,6 +17,10 @@ function preload(urls) {
       (src) =>
         new Promise((resolve) => {
           const img = new Image()
+          // Aset ini menahan loader, jadi minta prioritas tinggi dan decode
+          // di luar main thread. Tidak memengaruhi hasil render.
+          img.fetchPriority = 'high'
+          img.decoding = 'async'
           img.onload = () => resolve({ src, ok: true })
           img.onerror = () => resolve({ src, ok: false })
           img.src = src
@@ -43,12 +47,18 @@ export default function WelcomeLoader({ onDone }) {
     let shown = 0 // progres yang sudah tampil (naik halus)
     let target = 0
     let raf = 0
+    let lastRendered = -1
 
     const tick = () => {
       if (cancelled) return
       shown += (target - shown) * 0.12
       if (target >= 100 && shown > 99.4) shown = 100
-      setProgress(Math.round(shown))
+      const next = Math.round(shown)
+      // Angka persen hanya berubah tiap 1%; hindari render ulang per frame.
+      if (next !== lastRendered) {
+        lastRendered = next
+        setProgress(next)
+      }
       if (shown < 100) raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)

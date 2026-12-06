@@ -76,6 +76,7 @@ function TimelineLogo({ item, FallbackIcon }) {
           src={item.logo}
           alt=""
           loading="lazy"
+          decoding="async"
           onError={() => setFailed(true)}
         />
       ) : (

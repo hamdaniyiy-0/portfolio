@@ -1,6 +1,14 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, memo, useEffect, useMemo, useRef, useState } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
 import './BlurText.css'
+
+/* Hint kompositor: tidak mengubah nilai animasi, hanya memberi tahu browser
+   bahwa filter/opacity/transform akan berubah. */
+const COMPOSITOR_STYLE = {
+  willChange: 'filter, opacity, transform',
+  transform: 'translateZ(0)',
+  backfaceVisibility: 'hidden',
+}
 
 /**
  * BlurText — animasi teks blur + fade berbasis Framer Motion.
@@ -19,7 +27,7 @@ import './BlurText.css'
  * - distance      : jarak geser awal (px).
  * - onAnimationComplete : dipanggil sekali setelah semua bagian selesai.
  */
-export default function BlurText({
+function BlurText({
   text = '',
   effect = 'blur',
   animateBy = 'words',
@@ -104,9 +112,11 @@ export default function BlurText({
   const motionProps = (index) => ({
     initial: reduceMotion ? false : hidden,
     animate: show ? visible : hidden,
+    layout: false,
     transition: reduceMotion
       ? { duration: 0 }
       : {
+          type: 'tween',
           delay: delay / 1000 + orderOf(index) * stagger,
           duration: stepDuration,
           ease: [0.22, 1, 0.36, 1],
@@ -122,6 +132,7 @@ export default function BlurText({
             <motion.span
               key={`${part}-${index}`}
               className="blur-text-line"
+              style={COMPOSITOR_STYLE}
               {...motionProps(index)}
             >
               {part || '\u00A0'}
@@ -131,7 +142,11 @@ export default function BlurText({
 
         return (
           <Fragment key={`${part}-${index}`}>
-            <motion.span className="blur-text-word" {...motionProps(index)}>
+            <motion.span
+              className="blur-text-word"
+              style={COMPOSITOR_STYLE}
+              {...motionProps(index)}
+            >
               {part}
             </motion.span>
             {index < parts.length - 1 ? ' ' : null}
@@ -141,3 +156,5 @@ export default function BlurText({
     </Tag>
   )
 }
+
+export default memo(BlurText)
